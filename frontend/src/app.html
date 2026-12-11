@@ -3,7 +3,7 @@
     <a href="/" class="brand">Root Website</a>
     @if (account(); as user) {
       <div class="nav-account">
-        <a href="/" class="nav-profile">
+        <a href="/?view=account" class="nav-profile">
           <span class="nav-name">{{ user.username || user.email }}</span>
           @if (user.emailVerified) {
             <span class="verified-check" role="img" aria-label="Verified email" title="Verified email">✓</span>
@@ -13,9 +13,12 @@
           <a [href]="adminUrl()">Admin</a>
         }
       </div>
+    } @else {
+      <a href="/?view=account">Sign in</a>
     }
   </nav>
 </header>
+@if (showAccountPage) {
 <main>
   @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
   @if (message()) { <p role="status">{{ message() }}</p> }
@@ -112,3 +115,8 @@
     }
   }
 </main>
+} @else {
+  <main class="home">
+    <app-home />
+  </main>
+}

@@ -40,7 +40,7 @@ npm ci
 npm start
 ```
 
-Open http://127.0.0.1:4200. Use `127.0.0.1` for both servers so the browser sends the Django session cookie on both ports. Angular proxies `/api/` to Django. The frontend's `BACKEND_URL` configures its **Admin** link, and Django's `FRONTEND_URL` configures its **View site** link.
+Open http://127.0.0.1:4200 for the setup guide. Select **Sign in** in the navbar to open the account page. Use `127.0.0.1` for both servers so the browser sends the Django session cookie on both ports. Angular proxies `/api/` to Django. The frontend's `BACKEND_URL` configures its **Admin** link, and Django's `FRONTEND_URL` configures its **View site** link.
 
 For deployment, serve Angular, `/api/`, and `/admin/` on one HTTPS origin. Configure the Django secret, allowed host, and Firebase credentials, apply migrations, and serve the files produced by `python manage.py collectstatic` under `/static/`.
 

@@ -1,0 +1,43 @@
+<section aria-labelledby="home-title">
+  <h1 id="home-title">Root Website</h1>
+  <p>An Angular and Django starter with Firebase Authentication. It includes email and Google sign-in, email confirmation, account recovery, and Django Admin for superusers.</p>
+</section>
+
+<section aria-labelledby="firebase-title">
+  <h2 id="firebase-title">Configure Firebase</h2>
+  <ol>
+    <li>Create a Firebase project and register a web app.</li>
+    <li>Enable Email/Password and Google under Authentication. Add <code>127.0.0.1</code> to Authorized domains.</li>
+    <li>Copy <code>frontend/public/firebase-config.example.json</code> to <code>frontend/public/firebase-config.json</code> and fill in your web config.</li>
+    <li>Keep your Admin service-account JSON outside the repo or in <code>backend/.secrets/</code>. Set its absolute path in <code>GOOGLE_APPLICATION_CREDENTIALS</code>.</li>
+  </ol>
+</section>
+
+<section aria-labelledby="run-title">
+  <h2 id="run-title">Run locally</h2>
+  <p>In one terminal, set up Django with Python 3.13.</p>
+  <pre><code>cd backend
+python3.13 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+cp .env.example .env
+# Edit .env to set the Django secret, Firebase project ID, and credential path.
+set -a
+source .env
+set +a
+python manage.py migrate
+python manage.py runserver 127.0.0.1:8000</code></pre>
+  <p>In a second terminal, start Angular.</p>
+  <pre><code>cd frontend
+nvm install
+nvm use
+cp .env.example .env
+npm ci
+npm start</code></pre>
+  <p>Open <code>http://127.0.0.1:4200</code>. Use <code>127.0.0.1</code> for both services so the Django session carries across ports.</p>
+</section>
+
+<section aria-labelledby="source-title">
+  <h2 id="source-title">Source and README</h2>
+  <p>The <a href="https://github.com/qirisiti/root-website-angular-django-firebase#readme">GitHub README</a> includes the API endpoints, test commands, and deployment setup.</p>
+</section>

@@ -88,3 +88,16 @@ button.text-button { color: #111; background: transparent; border-color: transpa
 .profile-field { display: grid; gap: .45rem; }
 .profile-input { display: flex; gap: .45rem; }
 .profile-input input { flex: 1; }
+
+.home { max-width: 48rem; }
+.home section + section { margin-top: 2rem; }
+.home li + li { margin-top: .5rem; }
+.home code { overflow-wrap: anywhere; }
+.home pre {
+  overflow-x: auto;
+  padding: 1rem;
+  background: #f5f5f5;
+  border: 1px solid #d4d4d4;
+  border-radius: .45rem;
+}
+.home a { color: #111; }

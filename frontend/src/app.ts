@@ -17,6 +17,7 @@ import {
   signOut,
 } from 'firebase/auth';
 import { firstValueFrom } from 'rxjs';
+import { Home } from './home';
 
 interface Account {
   email: string;
@@ -36,7 +37,7 @@ interface Session {
 
 @Component({
   selector: 'app-root',
-  imports: [DatePipe, FormsModule],
+  imports: [DatePipe, FormsModule, Home],
   templateUrl: './app.html',
 })
 export class App implements OnInit {
@@ -47,6 +48,7 @@ export class App implements OnInit {
   protected readonly busy = signal(false);
   protected readonly ready = signal(false);
   protected readonly adminUrl = signal('/admin/');
+  protected readonly showAccountPage = new URLSearchParams(window.location.search).get('view') === 'account';
   protected readonly message = signal('');
   protected readonly error = signal('');
   protected mode: 'signin' | 'signup' | 'reset' = 'signin';
