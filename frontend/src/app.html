@@ -1,0 +1,114 @@
+<header class="site-header">
+  <nav aria-label="Main navigation">
+    <a href="/" class="brand">Root Website</a>
+    @if (account(); as user) {
+      <div class="nav-account">
+        <a href="/" class="nav-profile">
+          <span class="nav-name">{{ user.username || user.email }}</span>
+          @if (user.emailVerified) {
+            <span class="verified-check" role="img" aria-label="Verified email" title="Verified email">✓</span>
+          }
+        </a>
+        @if (user.isSuperuser) {
+          <a [href]="adminUrl()">Admin</a>
+        }
+      </div>
+    }
+  </nav>
+</header>
+<main>
+  @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+  @if (message()) { <p role="status">{{ message() }}</p> }
+  @if (loading()) {
+    <p role="status">Loading your session…</p>
+  } @else if (account(); as user) {
+    <h1>{{ user.onboardingComplete ? 'Your profile' : 'Set up your profile' }}</h1>
+    <p class="email">
+      {{ user.email }}
+      @if (user.emailVerified) {
+        <span class="verified"><span class="verified-check" aria-hidden="true">✓</span> Verified</span>
+      }
+    </p>
+    @if (!user.emailVerified) {
+      @if (verifying()) {
+        <form (ngSubmit)="verifyEmail()">
+          <label>Re-enter your password to verify your email
+            <input name="verificationPassword" type="password" autocomplete="current-password" required [(ngModel)]="verificationPassword">
+          </label>
+          <button [disabled]="busy() || !verificationPassword">Verify email</button>
+          <button type="button" class="secondary" [disabled]="busy()" (click)="toggleVerification()">Cancel</button>
+        </form>
+      } @else {
+        <button type="button" class="text-button" [disabled]="busy()" (click)="toggleVerification()">Verify email</button>
+      }
+    }
+    <form (ngSubmit)="submitProfile()">
+      <div class="profile-field">
+        <label for="profile-username">Username (optional)</label>
+        <div class="profile-input">
+          <input id="profile-username" name="username" autocomplete="nickname" maxlength="50"
+            [readonly]="user.usernameChangesRemaining === 0 || (user.onboardingComplete && editing() !== 'username')"
+            aria-describedby="username-changes" [(ngModel)]="username">
+          @if (user.onboardingComplete && user.usernameChangesRemaining > 0) {
+            @if (editing() === 'username' && username.trim() !== user.username) {
+              <button [disabled]="busy()">Save</button>
+            } @else {
+              <button type="button" class="secondary" [disabled]="busy() || (editing() === 'phone' && phone.trim() !== user.phone)" (click)="editField('username')">Edit</button>
+            }
+          }
+        </div>
+        <small id="username-changes">{{ user.usernameChangesRemaining }} of 3 username changes left.</small>
+      </div>
+      <div class="profile-field">
+        <label for="profile-phone">Phone number (optional)</label>
+        <div class="profile-input">
+          <input id="profile-phone" name="phone" type="tel" autocomplete="tel" maxlength="32"
+            [readonly]="user.phoneChangesRemaining === 0 || (user.onboardingComplete && editing() !== 'phone')"
+            aria-describedby="phone-changes" [(ngModel)]="phone">
+          @if (user.onboardingComplete && user.phoneChangesRemaining > 0) {
+            @if (editing() === 'phone' && phone.trim() !== user.phone) {
+              <button [disabled]="busy()">Save</button>
+            } @else {
+              <button type="button" class="secondary" [disabled]="busy() || (editing() === 'username' && username.trim() !== user.username)" (click)="editField('phone')">Edit</button>
+            }
+          }
+        </div>
+        <small id="phone-changes">
+          {{ user.phoneChangesRemaining }} of 2 phone changes left in a rolling 7-day period.
+          @if (user.phoneChangesResetAt; as resetAt) {
+            Next change available {{ resetAt | date:'medium' }}. Refresh the page after that time.
+          }
+        </small>
+      </div>
+      @if (!user.onboardingComplete) {
+        <button [disabled]="busy()">Save profile</button>
+        <button type="button" class="secondary" [disabled]="busy()" (click)="saveProfile(true)">Skip for now</button>
+      }
+    </form>
+    <button type="button" class="text-button" (click)="logOut()" [disabled]="busy()">Sign out</button>
+  } @else if (ready()) {
+    <h1>{{ mode === 'signup' ? 'Create your account' : mode === 'reset' ? 'Reset your password' : 'Sign in' }}</h1>
+    <form #authForm="ngForm" (ngSubmit)="authForm.valid && authenticate('email')">
+      <label>Email address
+        <input name="email" type="email" autocomplete="email" required email [(ngModel)]="email">
+      </label>
+      @if (mode !== 'reset') {
+        <label>Password
+          <input name="password" type="password" [attr.autocomplete]="mode === 'signup' ? 'new-password' : 'current-password'" required [(ngModel)]="password">
+        </label>
+      }
+      <button [disabled]="busy() || authForm.invalid">
+        {{ mode === 'signup' ? 'Create account' : mode === 'reset' ? 'Send reset email' : 'Sign in' }}
+      </button>
+      @if (mode !== 'reset') {
+        <button type="button" class="secondary" [disabled]="busy()" (click)="authenticate('google')">Continue with Google</button>
+      }
+    </form>
+    @if (mode === 'signin') {
+      <button type="button" class="text-button" [disabled]="busy()" (click)="changeMode('signup')">Create an account</button>
+      <button type="button" class="text-button" [disabled]="busy()" (click)="changeMode('reset')">Forgot password?</button>
+    } @else {
+      <button type="button" class="text-button" [disabled]="busy()" (click)="changeMode('signin')">Back to sign in</button>
+    }
+  }
+</main>

@@ -1,0 +1,23 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+*.sqlite3
+node_modules/
+.angular/
+dist/
+frontend/public/firebase-config.json
+*service-account*.json
+
+/backend/.secrets/
+/frontend/node_modules
+/backend/staticfiles/
+/frontend/public/runtime-config.json
+
+# Local credentials and environment overrides
+.env.*
+!.env.example
+*serviceAccountKey*.json
+*firebase-adminsdk*.json
+*.pem
+*.key

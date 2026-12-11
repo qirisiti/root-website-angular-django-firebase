@@ -1,0 +1,39 @@
+{
+  "name": "root-website-frontend",
+  "version": "0.0.0",
+  "scripts": {
+    "start": "ng serve",
+    "build": "ng build",
+    "prestart": "node --env-file-if-exists=.env scripts/write-runtime-config.mjs",
+    "prebuild": "node --env-file-if-exists=.env scripts/write-runtime-config.mjs"
+  },
+  "private": true,
+  "packageManager": "npm@11.21.3",
+  "dependencies": {
+    "@angular/common": "22.3.3",
+    "@angular/compiler": "22.3.3",
+    "@angular/core": "22.3.3",
+    "@angular/forms": "22.3.3",
+    "@angular/platform-browser": "22.3.3",
+    "firebase": "^13.4.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "22.3.1",
+    "@angular/cli": "22.3.1",
+    "@angular/compiler-cli": "22.3.3",
+    "typescript": "~6.0.2"
+  },
+  "allowScripts": {
+    "@parcel/watcher@2.6.0": true,
+    "esbuild@0.28.2": true,
+    "lmdb@3.5.9": true,
+    "msgpackr-extract@3.0.7": true,
+    "protobufjs@7.6.6": true,
+    "@firebase/util@1.15.4": true
+  },
+  "overrides": {
+    "@grpc/grpc-js": "1.14.7"
+  }
+}

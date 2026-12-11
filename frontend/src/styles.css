@@ -1,0 +1,90 @@
+:root {
+  font: 16px/1.5 system-ui, sans-serif;
+  color: #182923;
+  background: #f1f5ef;
+}
+
+body { margin: 0; }
+main {
+  box-sizing: border-box;
+  max-width: 27rem;
+  margin: clamp(1rem, 6vw, 4rem) auto;
+  width: calc(100% - 2rem);
+  padding: clamp(1.25rem, 5vw, 2rem);
+  background: white;
+  border: 1px solid #cbd8cd;
+  border-radius: 1rem;
+}
+.site-header { background: white; border-bottom: 1px solid #cbd8cd; }
+.site-header nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 64rem;
+  min-height: 3rem;
+  margin: auto;
+  padding: 0 1rem;
+}
+.site-header a { color: #275b43; font-weight: 600; }
+.site-header .brand { font-weight: 700; text-decoration: none; }
+.nav-account, .nav-profile { display: flex; align-items: center; min-width: 0; gap: .5rem; }
+.nav-account { margin-inline-start: 1rem; gap: .9rem; }
+.nav-profile { text-decoration: none; }
+.nav-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nav-profile .verified-check { flex-shrink: 0; }
+h1 { line-height: 1.15; margin: 1rem 0; }
+.email { overflow-wrap: anywhere; }
+.verified {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  margin-inline-start: .35rem;
+  color: #275b43;
+  font-weight: 600;
+}
+.verified-check {
+  display: inline-grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  background: #275b43;
+  color: white;
+  font-size: .8rem;
+  line-height: 1;
+  clip-path: shape(
+    from 50% 8%,
+    curve to 69% 12% with 55% -2% / 65% 0%,
+    curve to 82% 27% with 80% 9% / 86% 17%,
+    curve to 92% 45% with 94% 27% / 99% 36%,
+    curve to 90% 65% with 101% 52% / 100% 62%,
+    curve to 75% 81% with 94% 77% / 86% 84%,
+    curve to 56% 91% with 73% 93% / 65% 98%,
+    curve to 35% 90% with 49% 101% / 37% 100%,
+    curve to 19% 75% with 23% 94% / 16% 86%,
+    curve to 9% 55% with 7% 73% / 2% 64%,
+    curve to 11% 34% with -1% 47% / 0% 37%,
+    curve to 26% 19% with 8% 23% / 16% 16%,
+    curve to 50% 8% with 29% 7% / 42% 1%,
+    close
+  );
+  border-radius: 50%;
+}
+form, label { display: grid; gap: .45rem; }
+form { gap: .9rem; margin: 1rem 0; }
+input, button {
+  font: inherit;
+  min-width: 0;
+  padding: .65rem .8rem;
+  border: 1px solid #788b80;
+  border-radius: .45rem;
+}
+button { cursor: pointer; background: #235943; color: white; border-color: #235943; }
+button:disabled { cursor: default; opacity: .6; }
+button.secondary { background: white; color: #235943; }
+button.text-button { color: #235943; background: transparent; border-color: transparent; text-decoration: underline; }
+:focus-visible { outline: 3px solid #497c66; outline-offset: 2px; }
+.error { color: #9f2925; }
+
+.profile-field { display: grid; gap: .45rem; }
+.profile-input { display: flex; gap: .45rem; }
+.profile-input input { flex: 1; }
